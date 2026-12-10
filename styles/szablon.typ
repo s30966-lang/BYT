@@ -50,7 +50,7 @@
 #let uwaga(tresc) = ramka("Uwaga", bursztyn, tresc)
 #let ryzyko(tresc) = ramka("Ryzyko", czerwien, tresc)
 
-// Dosłowna wypowiedź klienta — materiał źródłowy, którego nie redagujemy.
+// Dosłowna wypowiedź klienta - materiał źródłowy, którego nie redagujemy.
 #let cytat-klienta(tresc) = block(
   width: 100%,
   fill: rgb("#F5F7FA"),
@@ -78,7 +78,7 @@
 // --- 4. Diagramy i tabela wymagań ------------------------------------------
 
 // Tabela wymagań. Podajesz podpis i listę wymagań, numery wstawiają się same
-// — dopisanie wymagania w środku nie zmusza do przenumerowania reszty.
+// - dopisanie wymagania w środku nie zmusza do przenumerowania reszty.
 //
 //   #tabela-wymagan("Wymagania funkcjonalne", (
 //     [Użytkownik loguje się loginem i hasłem.],
@@ -95,7 +95,7 @@
 )
 
 // Diagram UML. Własny `kind` sprawia, że diagramy mają osobną numerację
-// i osobny spis — nie mieszają się ze zwykłymi obrazkami.
+// i osobny spis - nie mieszają się ze zwykłymi obrazkami.
 #let diagram(tresc, caption: none) = figure(
   tresc,
   caption: caption,
@@ -103,7 +103,16 @@
   supplement: [Diagram],
 )
 
-// Zastępnik grafiki, której jeszcze nie ma — dokument kompiluje się bez pliku.
+// Makieta interfejsu. Własny `kind` daje makietom osobną numerację
+// i osobny spis, niezależny od diagramów UML.
+#let makieta(tresc, caption: none) = figure(
+  tresc,
+  caption: caption,
+  kind: "makieta",
+  supplement: [Makieta],
+)
+
+// Zastępnik grafiki, której jeszcze nie ma - dokument kompiluje się bez pliku.
 #let miejsce-na-grafike(opis, wysokosc: 7cm) = block(
   width: 100%,
   height: wysokosc,
@@ -123,6 +132,7 @@
 #let spis-tresci() = outline(title: [Spis treści], depth: 3)
 #let spis-diagramow() = outline(title: [Spis diagramów], target: figure.where(kind: "diagram"))
 #let spis-tabel() = outline(title: [Spis tabel], target: figure.where(kind: table))
+#let spis-makiet() = outline(title: [Spis makiet], target: figure.where(kind: "makieta"))
 
 // --- 6. Strona tytułowa i reguły całego dokumentu --------------------------
 

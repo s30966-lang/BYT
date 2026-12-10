@@ -12,12 +12,13 @@
     (indeks: "s31127", imie: "Mykhailo Liaskin"),
     (indeks: "s30966", imie: "Wojciech Kropaczewski"),
   ),
-  data: datetime(year: 2026, month: 11, day: 19),
+  data: datetime(year: 2026, month: 12, day: 10),
 )
 
 #spis-tresci()
 #spis-diagramow()
 #spis-tabel()
+#spis-makiet()
 
 = Opis dziedziny problemu
 
@@ -137,8 +138,8 @@
   5. System informuje aktora o zarejestrowaniu kandydata.
 
 6. Alternatywne przepływy zdarzeń:
-  - 1a. Dane są niekompletne lub mają nieprawidłowy format, system informuje o błędach w danych i ponownie odpytuje o dane kandydata. \
-  - 1b. Kandydat o podanym numerze dokumentu jest już zarejestrowany. System informuje o tym aktora i proponuje przejście do danch istniejącej osoby.
+  - 3a. Dane są niekompletne lub mają nieprawidłowy format, system informuje o błędach w danych i ponownie odpytuje o dane kandydata. \
+  - 3b. Kandydat o podanym numerze dokumentu jest już zarejestrowany. System informuje o tym aktora i proponuje przejście do danych istniejącej osoby.
 
 7. Wymagania końcowe:
   - Kandydat został pomyślnie zarejestrowany w systemie
@@ -168,8 +169,8 @@
   5. Aktor przegląda wybraną sekcję dziennika.
 
 6. Alternatywne przepływy zdarzeń:
-  - 1a. Wskazany dziennik nie należy do aktora, system odmawia  dostępu bez ujawniania, czy taki dziennik istnieje, i kończy przypadek użycia. \
-  - 1b. Saldo opłat jest ujemne, system informuje aktora o kwocie zaległości i przedstawia dziennik.
+  - 2a. Wskazany dziennik nie należy do aktora, system odmawia  dostępu bez ujawniania, czy taki dziennik istnieje, i kończy przypadek użycia. \
+  - 4a. Saldo opłat jest ujemne, system informuje aktora o kwocie zaległości i przedstawia dziennik.
 
 7. Wymagania końcowe:
   - Dziennik został pomyślnie przedstawiony aktorowi.
@@ -201,8 +202,8 @@
   8. System informuje aktora o wystawieniu oceny.
 
 6. Alternatywne przepływy zdarzeń:
-  - 1a. Student ma już ocenę z tych zajęć, system informuje o tym aktora i proponuje zmianę istniejącej oceny.
-  - 1b. Student został skreślony z listy zajęć, system informuje o błędzie i ponownie odpytuje o studenta i ocenę.
+  - 6a. Student ma już ocenę z tych zajęć, system informuje o tym aktora i proponuje zmianę istniejącej oceny.
+  - 6b. Student został skreślony z listy zajęć, system informuje o błędzie i ponownie odpytuje o studenta i ocenę.
 
 7. Wymagania końcowe:
   - Ocena została pomyślnie zapisana w dzienniku studenta
@@ -229,10 +230,158 @@
   5. System tworzy zmianę o statusie oczekująca, informuje aktora o przyjęciu zgłoszenia i skierowaniu go do rozpatrzenia przez dziekanat.
 
 6. Alternatywne przepływy zdarzeń:
-  - Nowy termin koliduje z innymi zajęciami aktora, system informuje o kolizji i odpytuje aktora, czy mimo to zgłosić zmianę.
-  - Aktor potwierdza zgłoszenie, system dołącza informację o kolizji do zmiany.
+  - 4a. Nowy termin koliduje z innymi zajęciami aktora, system informuje o kolizji i odpytuje aktora, czy mimo to zgłosić zmianę.
+  - 4b. Aktor potwierdza zgłoszenie, system dołącza informację o kolizji do zmiany.
 
 7. Wymagania końcowe:
   - Zmiana została pomyślnie zgłoszona i oczekuje na rozpatrzenie przez dziekanat.
 
 //#pagebreak()
+
+
+= Makiety interfejsu użytkownika
+
+== Ekrany wspólne
+
+#makieta(
+  image("images/ui-01-logowanie.pdf", width: 100%),
+  caption: [Logowanie do systemu],
+)
+
+#makieta(
+  image("images/ui-02-pulpit.pdf", width: 100%),
+  caption: [Pulpit po zalogowaniu],
+)
+
+#makieta(
+  image("images/ui-03-plan-indywidualny.pdf", width: 100%),
+  caption: [Indywidualny plan zajęć],
+)
+
+#makieta(
+  image("images/ui-04-zmiana-w-planie.pdf", width: 100%),
+  caption: [Zgłoszenie zmiany w planie - scenariusz 5.5],
+)
+
+#makieta(
+  image("images/ui-05-dane-osobowe.pdf", width: 100%),
+  caption: [Edycja danych osobowych],
+)
+
+== Ekrany studenta
+
+#makieta(
+  image("images/ui-06-dziennik.pdf", width: 100%),
+  caption: [Dziennik studenta - scenariusz 5.3],
+)
+
+#makieta(
+  image("images/ui-07-czesne.pdf", width: 100%),
+  caption: [Czesne i historia opłat],
+)
+
+#makieta(
+  image("images/ui-08-stypendium.pdf", width: 100%),
+  caption: [Wniosek o stypendium],
+)
+
+== Ekrany pracownika akademickiego i przewodniczącego katedry
+
+#makieta(
+  image("images/ui-09-lista-studentow.pdf", width: 100%),
+  caption: [Lista studentów zajęć - scenariusz 5.4],
+)
+
+#makieta(
+  image("images/ui-10-obecnosc.pdf", width: 100%),
+  caption: [Sprawdzanie obecności],
+)
+
+#makieta(
+  image("images/ui-11-materialy.pdf", width: 100%),
+  caption: [Materiały do zajęć],
+)
+
+#makieta(
+  image("images/ui-12-urlop.pdf", width: 100%),
+  caption: [Wniosek urlopowy],
+)
+
+#makieta(
+  image("images/ui-13-przedmioty.pdf", width: 100%),
+  caption: [Przedmioty katedry],
+)
+
+#makieta(
+  image("images/ui-14-zmiana-prowadzacego.pdf", width: 100%),
+  caption: [Zmiana prowadzącego przedmiotu],
+)
+
+#makieta(
+  image("images/ui-15-egzamin.pdf", width: 100%),
+  caption: [Planowanie egzaminu - scenariusz 5.1],
+)
+
+== Ekrany dziekanatu
+
+#makieta(
+  image("images/ui-16-wnioski.pdf", width: 100%),
+  caption: [Wnioski do rozpatrzenia],
+)
+
+#makieta(
+  image("images/ui-17-karta-wniosku.pdf", width: 100%),
+  caption: [Karta wniosku z decyzją dziekanatu],
+)
+
+#makieta(
+  image("images/ui-18-kandydaci.pdf", width: 100%),
+  caption: [Wyszukiwanie kandydatów i studentów],
+)
+
+#makieta(
+  image("images/ui-19-rejestracja-kandydata.pdf", width: 100%),
+  caption: [Rejestracja kandydata - scenariusz 5.2],
+)
+
+== Stany odpowiadające przepływom alternatywnym
+
+#makieta(
+  image("images/ui-19a-rejestracja-bledne-dane.pdf", width: 100%),
+  caption: [Rejestracja kandydata, przepływ 3a: dane niekompletne lub w złym formacie],
+)
+
+#makieta(
+  image("images/ui-19b-rejestracja-juz-istnieje.pdf", width: 100%),
+  caption: [Rejestracja kandydata, przepływ 3b: kandydat już zarejestrowany],
+)
+
+#makieta(
+  image("images/ui-06a-dziennik-brak-uprawnien.pdf", width: 100%),
+  caption: [Dziennik studenta, przepływ 2a: dziennik nie należy do aktora],
+)
+
+#makieta(
+  image("images/ui-06b-dziennik-zaleglosc.pdf", width: 100%),
+  caption: [Dziennik studenta, przepływ 4a: ujemne saldo opłat],
+)
+
+#makieta(
+  image("images/ui-09a-ocena-juz-istnieje.pdf", width: 100%),
+  caption: [Wystawianie oceny, przepływ 6a: student ma już ocenę z tych zajęć],
+)
+
+#makieta(
+  image("images/ui-09b-student-skreslony.pdf", width: 100%),
+  caption: [Wystawianie oceny, przepływ 6b: student skreślony z listy zajęć],
+)
+
+#makieta(
+  image("images/ui-04a-kolizja-terminow.pdf", width: 100%),
+  caption: [Zgłoszenie zmiany w planie, przepływ 4a: kolizja terminów],
+)
+
+#makieta(
+  image("images/ui-15a-egzamin-bledne-dane.pdf", width: 100%),
+  caption: [Planowanie egzaminu, przepływ 3a: dane nieprawidłowe lub kolidujące],
+)
